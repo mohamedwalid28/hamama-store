@@ -246,6 +246,8 @@ export async function runSeed(forceSampleProducts = false): Promise<void> {
     let idx = 0;
     for (const p of SAMPLE_PRODUCTS) {
       idx++;
+      const defaultImg =
+        p.slug === 'extra-virgin-olive-oil' ? '/identity.jpg' : `/products/${p.slug}.jpg`;
       const exists = await db.execute({
         sql: 'SELECT id FROM products WHERE slug = ? LIMIT 1',
         args: [p.slug],
@@ -254,8 +256,8 @@ export async function runSeed(forceSampleProducts = false): Promise<void> {
       const catId = slugToId.get(p.cat) ?? null;
       const ins = await db.execute({
         sql: `INSERT INTO products (category_id, name_ar, name_en, slug, description_ar, description_en, image_url, is_featured, is_available, sort_order)
-              VALUES (?, ?, ?, ?, ?, ?, '', ?, 1, ?)`,
-        args: [catId, p.name_ar, p.name_en, p.slug, p.desc_ar, p.desc_en, p.featured, idx],
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`,
+        args: [catId, p.name_ar, p.name_en, p.slug, p.desc_ar, p.desc_en, defaultImg, p.featured, idx],
       });
       const productId = Number(ins.lastInsertRowid);
       for (let vIdx = 0; vIdx < p.variants.length; vIdx++) {
