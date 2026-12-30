@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #ffffff;
+  --color-alabaster: #faf8f4;
+  --color-parchment: #f4efe6;
+  --color-stone-line: #e6dfd2;
+  --color-muted: #686b68;
+  --color-ink: #161817;
+  --color-obsidian: #111312;
+  --color-emerald: #13382c;
+  --color-emerald-deep: #0d281f;
+  --color-emerald-soft: #1d5140;
+  --color-gold: #c59b3e;
+  --color-gold-bright: #d4af37;
+  --color-gold-soft: #f5eedb;
+  --color-danger: #a84232;
+
+  --font-serif-ar: "Amiri", Georgia, serif;
+  --font-sans-ar: "Cairo", system-ui, sans-serif;
+  --font-serif-en: "Cormorant Garamond", Georgia, serif;
+  --font-sans-en: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-sans-ar);
+  }
+
+  html[dir="ltr"] body {
+    font-family: var(--font-sans-en);
+  }
+
+  .font-display {
+    font-family: var(--font-serif-ar);
+  }
+
+  html[dir="ltr"] .font-display {
+    font-family: var(--font-serif-en);
+  }
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #faf8f4;
+}
+::-webkit-scrollbar-thumb {
+  background: #d5ccb8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c59b3e;
+}
+
+/* Art-Deco corner flourish frame inspired by identity.jpeg label */
+.hamama-frame {
+  position: relative;
+}
+.hamama-frame::before,
+.hamama-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #c59b3e;
+  pointer-events: none;
+  opacity: 0.7;
+}
+.hamama-frame::before {
+  top: 8px;
+  right: 8px;
+  border-top: 1px solid #c59b3e;
+  border-right: 1px solid #c59b3e;
+}
+.hamama-frame::after {
+  bottom: 8px;
+  left: 8px;
+  border-bottom: 1px solid #c59b3e;
+  border-left: 1px solid #c59b3e;
+}
